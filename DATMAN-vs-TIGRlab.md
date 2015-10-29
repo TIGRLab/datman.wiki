@@ -11,7 +11,7 @@ Some of datman is mean to be used by outsiders, and some of it is just for us (o
 + dm-proc-rest.py
 + doInd-enigma-dti.py
 + dtifit-qc.py
-+ **all of the other qc blobs from qc-redux / qc**
++ **all of the other qc bits (each page of PDF should become a self-contained qc script) from qc-redux / qc**
 
 ## TIGRlab
 
