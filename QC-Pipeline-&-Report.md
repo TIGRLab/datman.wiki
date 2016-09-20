@@ -29,7 +29,15 @@ All files will have a 'prefix' being the nifti file it was generated from. So `S
 + `${prefix}_corr.nii.gz`: per-voxel correlation of each voxel with the rest of the brain.
 + `${prefix}_sfnr.nii.gz`: per-voxel signal fluctuation to noise ratio.
 
+**human dti metrics**
 
-
-
-+ 
++ `${prefix}_stats.csv`:
+    + ndirs: number of encoding directions
+    + nb0s: number of b0 images
++ `${prefix}_qascripts_dti.csv`:
+    + tsnr_bX: temporal signal to noise ratio of the encoding directions
+    + gmean_bX: global mean of the encoding directions
+    + drift_bX: drift of the encoding directions
+    + driftpercent: ?
+    + outmax_bX / outmean_bX / outcount_bX: outlier measuresments
+    + meanABSrms, meanRELrms, maxABSrms, maxRELrms: average/maximum, absolute/relative root-mean-square of ? calculated during head motion correction.
