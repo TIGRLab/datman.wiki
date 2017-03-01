@@ -27,7 +27,16 @@ Three pipeline are currently available: `rest.sh`, `rest-sprl.sh`, and `task.sh`
 
 Epitome outputs a lot of intermediate files, but they are not all saved by `datman`. The outputs retained are defined in the `settings.yaml` file. They following are currently output:
 
-+ ${subjectname}_lowpass.nii.gz (resti)
-+ ${subjectname}_T1.nii.gz
-+ ${subjectname}_MNI-nonlin.nii.gz
-+ ${subjectname}_lowpass.nii.gz
++ ${subjectname}_lowpass.nii.gz [`rest.sh` or `rest-sprl.sh`] OR ${subjectname}_scaled.nii.gz [`task.sh`]: preprocessed, unsmoothed data in native EPI space.
++ ${subjectname}_T1.nii.gz: preprocessed, unsmoothed data in native T1 space.
++ ${subjectname}_MNI-nonlin.nii.gz: preprocessed, unsmoothed data in MNI space.
++ ${subjectname}_lowpass.nii.gz: preprocessed, smoothed data in MNI space.
++ anat_aparc*: the freesurfer atlases in EPI space.
++ anat_dv*: native space masks of the 'draining vessels'.
++ anat_EPI_*: the mean EPI image in various spaces. Used for registration.
++ anat_gm.nii.gz: a gray matter mask in EPI space.
++ anat_vent*: ventricle masks in EPI space.
++ anat_wm*: white matter masks in EPI space.
++ mat_*: FSL-format FLIRT transforms.
++ reg_*: the outputs of various transforms on the template images -- useful for QCing registration (or maybe underlays for figures).
++ PARAMS/*: regressors and other information collected by the pipeline (e.g., spikes from `3dDespike`, motion from `3dVolreg`, DVARS, censor vector, etc.)
