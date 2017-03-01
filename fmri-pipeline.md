@@ -40,3 +40,9 @@ Epitome outputs a lot of intermediate files, but they are not all saved by `datm
 + `mat_*`: FSL-format FLIRT transforms.
 + `reg_*`: the outputs of various transforms on the template images -- useful for QCing registration (or maybe underlays for figures).
 + `PARAMS/*`: regressors and other information collected by the pipeline (e.g., spikes from `3dDespike`, motion from `3dVolreg`, DVARS, censor vector, etc.)
+
+**analysis**
+
++ for surface based analysis, the native-space EPI data is pushed to HCP space using `dm-hcp.py`. It is smoothed on the surface, but not in volume.
++ for connectivity analysis, the 268 ROI Shen et al. atlas is applied to the MNI space unsmoothed data. The average time series is collected from each ROI, which in effect smooths the data. These time series are then correlated to construct the connectivity matrix.
++ for GLM analysis, the smoothed MNI data is submitted to 3dDeconvolve, and the output statmaps at the first level and group level are generated.
