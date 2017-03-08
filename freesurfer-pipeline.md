@@ -1,14 +1,14 @@
 # Freesurfer Outputs on the Kimel Lab server
 
 1. [What is freesurfer](#what-is-freesurfer)
-2. [What is dm-proc-freesurfer.py](#what-is-dm-proc-freesurfer.py)
-3. [Pipeline outputs](#pipeline-outputs)
+2. [What is dm-proc-freesurfer.py](#what-is-dm-proc-freesurferpy)
+3. [Pipeline outputs](#recon-all-output-folder-structure)
 4. Disclaimer...how to QC the freesurfer outputs before going forward. 
      1. [Check the checklist](#check-the-checklist)
-     2. [Understand what version of freesurfer was run and on what system](#understand-what-version-of- freesurfer-was-run-and-on-what-system]
+     2. [Understand what version of freesurfer was run and on what system](#understand-what-version-of-freesurfer-was-run-and-on-what-system]
      2. [Look at the visual QC pages](#look-at-the-visual-qc-pages)
-     3. [Check for outliers when you are running your stats](#check-for-outliers-when-you-are-running your-stats)
-5. [Tutorials for freesurfer group analysis](#tutorials-for-freesurfer-group analysis)
+     3. [Check for outliers when you are running your stats](#check-for-outliers-when-you-are-running-your-stats)
+5. [Tutorials for freesurfer group analysis](#tutorials-for-freesurfer-group-analysis)
 
 ## What is freesurfer
 
@@ -91,7 +91,7 @@ VERSION $Id: recon-all,v 1.379.2.73 2013/05/12 23:15:37 nicks Exp $
 CMDPATH /home/a/arisvoin/edickie/quarantine//freesurfer/5.3.0/build/bin/recon-all
 CMDARGS -subject 50002_baseline -i /scratch/a/arisvoin/edickie/ABIDEII/inputs/ABIDEII-UPSM_Long/50002/baseline/anat_1/anat.nii.gz -sd /scratch/a/arisvoin/edickie/ABIDEII/FSout/UPSM_Long -all
 ```
-A couple of these lines are most important:
+The last four lines are most important:
  + **UNAME** - the operating system it was run on
  + **VERSION**  - gives you the freesurfer version
  + **CMDPATH** - gives your the full path to the recon-all pipeline script
