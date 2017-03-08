@@ -1,14 +1,14 @@
 # Freesurfer Outputs on the Kimel Lab server
 
 1. [What is freesurfer](#what-is-freesurfer)
-2. What is dm-proc-freesurfer.py
-3. Pipeline outputs
+2. [What is dm-proc-freesurfer.py](#what-is-dm-proc-freesurfer.py)
+3. [Pipeline outputs](#pipeline-outputs)
 4. Disclaimer...how to QC the freesurfer outputs before going forward. 
-     1. Check the checklist
-     2. Understand what version freesurfer was run and on what system
-     2. Look at the visual QC pages
-     3. Check for outliers when you are running your stats
-5. Tutorials for freesurfer group analysis
+     1. [Check the checklist](#check-the-checklist)
+     2. [Understand what version of freesurfer was run and on what system](#understand-what-version-of- freesurfer-was-run-and-on-what-system]
+     2. [Look at the visual QC pages](#look-at-the-visual-qc-pages)
+     3. [Check for outliers when you are running your stats](#check-for-outliers-when-you-are-running your-stats)
+5. [Tutorials for freesurfer group analysis](#tutorials-for-freesurfer-group analysis)
 
 ## What is freesurfer
 
