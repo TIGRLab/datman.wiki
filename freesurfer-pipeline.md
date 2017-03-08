@@ -5,7 +5,7 @@
 3. [Pipeline outputs](#recon-all-output-folder-structure)
 4. Disclaimer...how to QC the freesurfer outputs before going forward. 
      1. [Check the checklist](#check-the-checklist)
-     2. [Understand what version of freesurfer was run and on what system](#understand-what-version-of-freesurfer-was-run-and-on-what-system]
+     2. [Understand what version of freesurfer was run and on what system](#understand-what-version-freesurfer-was-run-and-on-what-system)
      2. [Look at the visual QC pages](#look-at-the-visual-qc-pages)
      3. [Check for outliers when you are running your stats](#check-for-outliers-when-you-are-running-your-stats)
 5. [Tutorials for freesurfer group analysis](#tutorials-for-freesurfer-group-analysis)
