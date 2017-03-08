@@ -75,6 +75,13 @@ The computer looked in the subjects nifti folder and found no T1w image.  It pri
 
 In many cases, dm-proc-freesurfer.py will not run freesurfer it you give it find more that 1 T1w Image for a participant.  When it does this it will print ("> 1 _T1_ found") to the freesurfer-checklist.csv.
 
+You have some personal choices for how to deal with this problem:
+1. Select one T1w Image you would like freesurfer to run. This is the best solution is one of the T1w Images collected is of significantly poorer quality than another. The select and image you have two options.
+  1. Manually edit the T1_nii column in the freesurfer checklist with the file name of the selected file.
+  2. Blacklist and delete the poor quality file from the input nii folder. (the TIGRlab has a preference for this option)
+2. Have freesurfer take both T1w Images as it's input. If neither scan from the participant is of ideal quality, a better option might be to submit them to the freesurfer pipeline together (so that freesurfer can work from the average of the two scans). To do this, manually update the freesurfer-checklist.csv with BOTH filenames, separated by a semi-colon (;).  
+ 
+
 ### Understand what version freesurfer was run and on what system
 
 A message from the freesurfer developers (https://surfer.nmr.mgh.harvard.edu/fswiki/DownloadAndInstall):
