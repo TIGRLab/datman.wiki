@@ -59,6 +59,21 @@ dm-proc-freesurfer.py is creating new freesurfer outputs automatically for you..
 
 The freesurfer-checklist.csv file inside the projects output folder is your first signal that something might have gone wrong..
 
+#### Situation 0 - there is no nifti inputs on our file system yet
+
+Sometimes there can be errors/delays in our automatic file transfer system that cause a subjects file to not be uploaded and converted in a timely manner. If you are expecting a participants data, but do not see raw data for that participant in the /archive/data/<project>/data/nii/<subject_id> folder. Than contact a member of the TIGRlab admin team (and file an issue at: https://github.com/TIGRLab/admin/issues). 
+
+#### Situation 1 - the raw data has not been QCed
+
+Most TIGRlab data is set up to not be processed unless the raw data has been QCed and signed off on (using the QC- dashboard).  If a T1w nifti file exists in the file system, but no entry for this participant is present in the freesurfer-checklist.csv, than it means that this data has not been QCed.  Contact the QC contacts responsible for that project. [QC contacts are listed here](https://docs.google.com/spreadsheets/d/1MTuU7Y7hqAHbiHMP2NsnrW1wZ9UZrmz4AQpJCQ1-_BQ/edit?ts=58c06d8b#gid=0)
+
+#### Situation 2 - no T1 input found
+
+The computer looked in the subjects nifti folder and found no T1w image.  It prints "no _T1_ found" to the column of the freesurfer folder and quits. If a T1w file should be there...than investigate. Make sure that all T1w data from this participant has not been blacklisted.
+
+#### Situation 3 - too many T1w files found
+
+In many cases, dm-proc-freesurfer.py will not run freesurfer it you give it find more that 1 T1w Image for a participant.  When it does this it will print ("> 1 _T1_ found") to the freesurfer-checklist.csv.
 
 ### Understand what version freesurfer was run and on what system
 
