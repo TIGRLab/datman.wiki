@@ -50,14 +50,16 @@ module load /archive/code/datman.module
 #### dm-proc-dtifit.py
 
 Looks for DTI files in the input folder structure. When it finds them, it runs **dtifit.sh** on that DWI input. [**dtifit.sh**] does all the real work of:
+
 1. Running FSL's BET on DWI file
 2. Running eddy_current correction
-3. Running FSL's dtifit, which calculated FA MD and all those eigenvetors and things.
+3. Running FSL's dtifit, which calculated FA MD and all those eigenvectors and things.
 
-For more into on this little script. Read what Jon Piptone wrote [here]().
-dtifit.sh is sitting in the `assets` folder of the datman project...or can be downloaded from [here]().
+For more into on this little script. Read what Jon Piptone wrote [here](). And read FSL's documentation [here](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide).
+dtifit.sh is sitting in the `assets` folder of the datman project...or can be downloaded from [here](https://github.com/TIGRLab/datman/blob/master/assets/dtifit.sh).
  
 **Note**: dm-proc-dtifit.py's magik DTI file finding powers really on two rules...
+
 1. The DWI images are sitting in a nested folder structure inside a subject/session
 2. The DWI images are nifti images with "DTI" in their file names..
 
@@ -96,9 +98,10 @@ This should just work on any ditfit output folder structure..
 dm-proc-enigmadti.py looks for dtifit output directories and extracts ROI values following the ENIGMA-JHU atlas protocol (check out the ENIGMA protocols site for more into about that) - (Also cite this paper is you use this method)..
 
 dm-proc-enigmadti.py does not actually run the enigma-dti pipeline itself but instead writes smaller scripts to run three other functions:
-1. **doInd-enigma-dti.py** : runs enigma-DTI for one person
-2. **dm-proc-enigma-concat.py** : concatenates all the ROI values into one csv file
-3. **dm-qc-enigma.py**: creates qc snapshots of the skeleton for visual inspection.
+
+1. [**doInd-enigma-dti.py**](https://github.com/TIGRLab/datman/blob/master/bin/doInd-enigma-dti.py) : runs enigma-DTI for one person
+2. [**dm-proc-enigma-concat.py**](https://github.com/TIGRLab/datman/blob/master/bin/dm-proc-enigma-concat.py) : concatenates all the ROI values into one csv file
+3. [**dm-qc-enigma.py**](https://github.com/TIGRLab/datman/blob/master/bin/dm-qc-enigma.py): creates qc snapshots of the skeleton for visual inspection.
 
 
  
