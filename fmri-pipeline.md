@@ -30,7 +30,7 @@ Epitome outputs a lot of intermediate files, but they are not all saved by `datm
 + `${subjectname}_lowpass.nii.gz` [`rest.sh` or `rest-sprl.sh`] OR ${subjectname}_scaled.nii.gz [`task.sh`]: preprocessed, unsmoothed data in native EPI space.
 + `${subjectname}_T1.nii.gz`: preprocessed, unsmoothed data in native T1 space.
 + `${subjectname}_MNI-nonlin.nii.gz`: preprocessed, unsmoothed data in MNI space.
-+ `${subjectname}_lowpass.nii.gz`: preprocessed, smoothed data in MNI space.
++ `${subjectname}_volsmooth.nii.gz`: preprocessed, smoothed data in MNI space.
 + `anat_aparc*`: the freesurfer atlases in EPI space.
 + `anat_dv*`: native space masks of the 'draining vessels'.
 + `anat_EPI_*`: the mean EPI image in various spaces. Used for registration.
