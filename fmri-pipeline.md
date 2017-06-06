@@ -27,7 +27,7 @@ Three pipeline are currently available: `rest.sh`, `rest-sprl.sh`, and `task.sh`
 
 Epitome outputs a lot of intermediate files, but they are not all saved by `datman`. The outputs retained are defined in the `settings.yaml` file. They following are currently output:
 
-+ `${subjectname}_lowpass.nii.gz` [`rest.sh` or `rest-sprl.sh`] OR ${subjectname}_scaled.nii.gz [`task.sh`]: preprocessed, unsmoothed data in native EPI space.
++ `${subjectname}_lowpass.nii.gz` [`rest.sh` or `rest-sprl.sh`] OR `${subjectname}_scaled.nii.gz` [`task.sh`]: preprocessed, unsmoothed data in native EPI space.
 + `${subjectname}_T1.nii.gz`: preprocessed, unsmoothed data in native T1 space.
 + `${subjectname}_MNI-nonlin.nii.gz`: preprocessed, unsmoothed data in MNI space.
 + `${subjectname}_volsmooth.nii.gz`: preprocessed, smoothed data in MNI space.
