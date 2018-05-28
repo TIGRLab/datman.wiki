@@ -17,12 +17,12 @@ The configuration files are made available to datman by setting the shell variab
    * [Paths Block](#paths-block)
    * [ExportSettings Block](#exportsettings-block)
    * [Misc. Settings](#misc-settings)
-   * [Example Template](#example-template)
+   * [Example Site Template](#example-site-template)
 2. [Study Configuration File](#study-configuration-file)
    * [Metadata Block](#metadata-block)
    * [Sites Block](#sites-block)
    * [Pipeline Config](#pipeline-config)
-   * [Study Template](#study-template)
+   * [Example Study Template](#example-study-template)
 
 ## Site Configuration File
 This configuration file helps locate the study config files, configures servers that Datman may need to communicate with, configures the structure of datman managed study folders, and details expected scan tags and how to handle them.
@@ -99,9 +99,14 @@ SystemSettings:
 ### Paths Block
 The paths block determines the structure of each Datman managed study. Each time a new pipeline folder or other resource is added to your projects a new entry needs to be added to the list. The keys determine how the path will be referenced within the code and the values are a relative path that gets appended to the study folder (which is itself the path from `DATMAN_PROJECTSDIR` with the `PROJECTDIR` from the [study config](#metadata-block) appended).
 
-#### Required Keys
+#### Expected Paths
+Below is a list of paths that must be configured for Datman to function correctly. Almost all of our scripts read from or write to the directories configured here.
 
-#### Optional Keys
+* **meta**: Points to the folder holding metadata like scans.csv, blacklist.csv, checklist.csv,  etc.
+
+
+#### Optional Paths
+This section details paths that only need to be configured for certain pipelines / scripts. Included is a list of scripts that use each one.
 
 #### Example Block
 This example is a subset of all keys available. 
