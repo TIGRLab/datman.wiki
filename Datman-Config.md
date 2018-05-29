@@ -100,13 +100,56 @@ SystemSettings:
 The paths block determines the structure of each Datman managed study. Each time a new pipeline folder or other resource is added to your projects a new entry needs to be added to the list. The keys determine how the path will be referenced within the code and the values are a relative path that gets appended to the study folder (which is itself the path from `DATMAN_PROJECTSDIR` with the `PROJECTDIR` from the [study config](#metadata-block) appended).
 
 #### Expected Paths
-Below is a list of paths that must be configured for Datman to function correctly. Almost all of our scripts read from or write to the directories configured here.
+Below is a list of paths that must be configured for Datman to function correctly. Most of the core scripts read from or write to the directories configured here.
 
-* **meta**: Points to the folder holding metadata like scans.csv, blacklist.csv, checklist.csv,  etc.
-
+* **meta**: Points to the folder meant to hold metadata like scans.csv, blacklist.csv, checklist.csv, etc.
+* **data**: Parent folder for the original dicom data and its other raw formats like nifti, mnc, etc.
+* **dcm**: The folder that will hold raw dicom data. Only one dicom image per series is stored here
+* **dicom**: The folder that will hold the raw zip files of dicoms before the site naming convention is applied
+* **zips**: The folder that holds correctly named links that point to the raw zip files in `data/dicom`
+* **resources**: The folder that holds all non-dicom data that was present in the raw zip files
+* **nii, mnc, nrrd**: Folders that hold the converted data in nifti, mnc and nrrd formats respectively
+* **qc**: Holds all the QC pipeline outputs
+* **logs**: The folder that will store log output from various scripts and nightly pipelines
 
 #### Optional Paths
-This section details paths that only need to be configured for certain pipelines / scripts. Included is a list of scripts that use each one.
+These paths must be configured if the scripts listed are in use, but may be omitted otherwise
+
+* **std**
+  * Description: Points to the folder that will hold any defined 'standards' for use in the QC pipeline. Usually these are DICOMs or json files that contain expected DICOM header fields. 
+  * Used by: 
+    * dm_qc_report.py - Reads from this folder
+* **dtiprep**
+  * Description: Points to the destination folder for dtiprep pipeline outputs
+  * Used by: 
+    * dm_proc_dtiprep.py - Generates the contents
+    * dm_proc_tractmap.py - Reads from this folder
+* **freesurfer**
+  * Description: Points to the destination for freesurfer outputs
+  * Used by: 
+    * dm_proc_freesurfer.py - Generates the contents
+    * dm_proc_fs2hcp.py - Reads from this folder
+* **hcp**
+  * Description: Points to the folder holding ciftify's HCP format outputs. These are a subset of the HCP pipelines outputs, where temp files and folders have been deleted to save space, and can be generated from legacy datasets
+  * Used by:
+    * dm_proc_fs2hcp.py - Generates the contents
+    * dm_proc_ea.py - Reads from this folder
+    * dm_proc_fmri.py - Reads from this folder
+* **fmri**
+  * Description: Points to the folder that holds epitome pipeline fmri outputs (e.g. rest, imobs, ea)
+  * Used by:
+    * dm_proc_ea.py - Generates contents of 'ea' subfolder
+    * dm_proc_fmri.py - Generates contents of 'fmri' subfolder
+    * dm_proc_imob.py - Generates contents of 'imob' subfolder
+    * dm_proc_rest.py - Generates contents of 'rest' subfolder
+* **hcp_fs**
+  * Description: Points to the folder that holds the HCP Pipelines full FreeSurfer pipeline outputs.
+  * Used by:
+    * dm_hcp_freesurfer.py - Generates the contents
+* **unring**
+  * Description: Points to the folder that holds the outputs of [unring](https://github.com/TIGRLab/unring).
+  * Used by:
+    * dm_proc_unring.py - Generates the contents
 
 #### Example Block
 This example is a subset of all keys available. 
@@ -123,7 +166,7 @@ Paths:
   fmri: pipelines/fmri/
   freesurfer: pipelines/freesurfer/
 ```
-Assuming a configuration where the `DATMAN_PROJECTSDIR` is `/archive/data` (as it is in ours) and a `PROJECTDIR` of `SPINS` the above settings would generate a project of the following folder structure:
+Assuming a configuration where the `DATMAN_PROJECTSDIR` is `/archive/data` (as it is in ours) and a `PROJECTDIR` of `SPINS` the above settings would generate a project with the following folder structure:
 ```
 /archive/data/SPINS/   
                    │
