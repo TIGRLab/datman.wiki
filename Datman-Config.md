@@ -327,7 +327,7 @@ ExportSettings:
 ## Study Configuration File
 This file holds metadata for a study, configures the expected scans for each scan site, helps to properly tag them, and holds settings for pipelines that the data is run through.
 
-Settings in the study config file can override settings from the site wide file. If a ['Paths' block](#paths-block) is declared here it will completely replace the site settings, allowing you to restructure individual studies. Unfortunately, an entire 'Paths' block must be setup to allow this, which means individual paths **can't** be changed in the study config without re-declaring all paths (even unchanged ones) there. Additionally, keys from [ExportSettings](#exportsettings-block) can be re-declared in a scan site's ExportInfo to override site wide defaults. 
+Settings in the study config file can override settings from the site wide file. If a ['Paths' block](#paths-block) is declared here it will completely replace the site settings, allowing you to restructure individual studies. Unfortunately, an entire 'Paths' block must be setup to allow this, which means individual paths **can't** be changed in the study config without re-declaring all paths (even unchanged ones) there. Additionally, keys from [ExportSettings](#exportsettings-block) can be re-declared in a scan site's ExportInfo to override individual site defaults, or an entire ExportSettings block can be added to override the whole set of available tags and their defaults just for that study.
 
 ### Study Metadata Block
 This block holds descriptive information about the study, and some configuration needed by core data management pipelines.
@@ -352,7 +352,18 @@ FullName: Social Processes Initiative in Neurobiology of the Schizophrenia(s)
 Description: Social Processes Initiative in Neurobiology of the Schizophrenia(s)
 PrimaryContact: Aristotle Voineskos
 ```
-
 ### Sites Block
+Each scan site for a study needs its own 'site block' of configuration. This section takes the form
+```
+Sites:
+   SITE1:
+        <site1 config>
+   SITE2:
+        <site2 config here>
+   ...
+   SITEN:
+        <siteN config here>
+```
+
 ### Pipeline Config
-   * [Example Study Template](#example-study-template)
+### Example Study Template
