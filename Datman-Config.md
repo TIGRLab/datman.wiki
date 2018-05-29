@@ -265,17 +265,9 @@ There are a few site wide settings that are not part of any configuration block 
   * Used by:
     * dm_log_server.py
 
-#### Example Misc. Settings
-This template can be copied, modified and expanded when setting up a new site config file. Remember to save it as a '.yml' or '.yaml' file and to add the full path to it in the environment variable `DM_CONFIG`. Also choose one of your configured systems as `DM_SYSTEM`
-```
-FTPSERVER: some.sftpserver.ca
-XNATSERVER: xnat.somedomain.ca
-XNATPORT: 443
-REDCAPAPI: somedomain.ca/redcap/api/
-LOGSERVER: 1.1.1.1
-SERVER_LOG_DIR: /some/path/on/1.1.1.1/logs
-```
 ### Example Site Template
+This template can be copied, modified and expanded when setting up a new site config file. Remember to save it as a '.yml' or '.yaml' file and to add the full path to it in the environment variable `DM_CONFIG`. Also choose one of your configured systems as `DM_SYSTEM`
+
 ```
 # Misc settings can go here (or anywhere really)
 FTPSERVER: some.sftpserver.ca
