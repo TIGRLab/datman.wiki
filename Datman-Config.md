@@ -194,6 +194,38 @@ Assuming a configuration where the `DATMAN_PROJECTSDIR` is `/archive/data` (as i
 ```
 
 ### ExportSettings Block
+This block defines the expected tags. Each tag has its own dictionary of config values that defines which formats to convert to, which QC function to use for human data, and which QC function to use for phantoms with that tag. 
+
+**NOTE** Any of the settings in this block can be overridden by the ExportInfo settings in the study config file
+
+#### Expected tag settings
+The following settings must be used to define site wide defaults for each tag
+
+* **formats**
+  * Description: This should be a list of formats to convert any series matching this tag to. 
+  * Accepted values: 'nii', 'dcm', 'mnc', 'nrrd'
+* **qc_types**
+  * Description: This defines the QC function to use in dm_qc_report.py to process human data with the matching tag
+  * Accepted values: 'anat', 'fmri', 'dti', 'ignore'
+* **qc_pha**
+  * Description: This setting defines the QC function to use in dm_qc_report.py to process phantom data with a matching tag
+  * Accepted values: 'qa_dti', or 'default'. You can also omit 'qc_pha' entirely and the default will be chosen.
+
+#### Optional tag settings
+Site wide default values can optionally be set for any of the keys usually set in ExportInfo. To see available keys and advice for setting them see the [ExportInfo section in 'Sites Block'.](#sites-block)
+
+#### Example Block
+The following is a small excerpt from our own ExportSettings
+```
+ExportSettings:
+  T1:         {formats: ['nii', 'dcm', 'mnc'], qc_type: anat}
+  T2:         {formats: ['nii', 'dcm'], qc_type: anat}
+  RST:        {formats: ['nii', 'dcm'], qc_type: fmri}
+  SPRL:       {formats: ['nii'], qc_type: fmri}
+  DTI60-1000: {formats: ['nii', 'dcm', 'nrrd'], qc_type: dti, qc_pha: qa_dti}
+  FMAP:       {formats: ['nii', 'dcm'], qc_type: ignore}
+```
+
 ### Misc. Settings
 ### Example Template:
 This template can be copied and modified when setting up a new site config file
