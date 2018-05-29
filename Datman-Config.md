@@ -19,7 +19,7 @@ The configuration files are made available to datman by setting the shell variab
    * [Misc. Settings](#misc-settings)
    * [Example Site Template](#example-site-template)
 2. [Study Configuration File](#study-configuration-file)
-   * [Metadata Block](#metadata-block)
+   * [Study Metadata Block](#study-metadata-block)
    * [Sites Block](#sites-block)
    * [Pipeline Config](#pipeline-config)
    * [Example Study Template](#example-study-template)
@@ -324,3 +324,35 @@ ExportSettings:
   RST:        {formats: ['nii', 'dcm'], qc_type: fmri}
   OBS:        {formats: ['nii', 'dcm'], qc_type: fmri}
 ```
+## Study Configuration File
+This file holds metadata for a study, configures the expected scans for each scan site, helps to properly tag them, and holds settings for pipelines that the data is run through.
+
+Settings in the study config file can override settings from the site wide file. If a ['Paths' block](#paths-block) is declared here it will completely replace the site settings, allowing you to restructure individual studies. Unfortunately, an entire 'Paths' block must be setup to allow this, which means individual paths **can't** be changed in the study config without re-declaring all paths (even unchanged ones) there. Additionally, keys from [ExportSettings](#exportsettings-block) can be re-declared in a scan site's ExportInfo to override site wide defaults. 
+
+### Study Metadata Block
+This block holds descriptive information about the study, and some configuration needed by core data management pipelines.
+
+#### Expected Settings
+* **MRUSER**: The user name used to access this study's data on the sftp server configured. Only needs to be set if `FTPSERVER` is set in the site config or the study's config file.
+* **MRFOLDER**: The folder on the sftp server in which the data will be found. If more than one folder exists a regex can be used to match them all. e.g. `MRFOLDER: ASDD*MR` will match all folders beginning with 'ASDD' and ending in 'MR'. This only needs to be set if `FTPSERVER` is set in the site config or the study's config file.
+* **PROJECTDIR**: The name of the folder that will hold all of the study's contents
+* **STUDY_TAG**: The tag used in the [Datman ID](https://github.com/TIGRLab/documentation/wiki/Data-Naming) for all of this study's data. This tag can be overridden by `SITE_TAGS` in the site config block if different sites will use slightly different study tags (not advisable). [See here for more info] (#sites-block)
+* **FullName**: The full name of the study. This value is not read any where by the datman scripts, but is meant to be descriptive metadata for users who have to work with the data.
+* **Description**: A freeform description of the study and the data it contains. This value is not read any where by the datman scripts, it is meant to be descriptive metadata for users who have to work with the data.
+* **PrimaryContact**: The name of the contact for the study. This value is not read any where by the datman scripts, it is meant to be descriptive metadata for users who have to work with the data.
+
+#### Example Block
+This is an excerpt from our 'SPINS' study
+```
+MRUSER: SPIN                               
+MRFOLDER: SPIN*                            
+PROJECTDIR: SPINS
+STUDY_TAG: SPN01
+FullName: Social Processes Initiative in Neurobiology of the Schizophrenia(s)
+Description: Social Processes Initiative in Neurobiology of the Schizophrenia(s)
+PrimaryContact: Aristotle Voineskos
+```
+
+### Sites Block
+### Pipeline Config
+   * [Example Study Template](#example-study-template)
