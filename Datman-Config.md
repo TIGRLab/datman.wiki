@@ -196,7 +196,7 @@ Assuming a configuration where the `DATMAN_PROJECTSDIR` is `/archive/data` (as i
 ### ExportSettings Block
 This block defines the expected tags. Each tag has its own dictionary of config values that defines which formats to convert to, which QC function to use for human data, and which QC function to use for phantoms with that tag. 
 
-**NOTE** Any of the settings in this block can be overridden by the ExportInfo settings in the study config file
+**NOTE:** Any of the settings in this block can be overridden by the ExportInfo settings in the study config file
 
 #### Expected tag settings
 The following settings must be used to define site wide defaults for each tag
@@ -218,24 +218,117 @@ Site wide default values can optionally be set for any of the keys usually set i
 The following is a small excerpt from our own ExportSettings
 ```
 ExportSettings:
-  T1:         {formats: ['nii', 'dcm', 'mnc'], qc_type: anat}
+  T1:         {formats: ['nii', 'dcm', 'mnc'], qc_type: anat, qc_pha: default}
   T2:         {formats: ['nii', 'dcm'], qc_type: anat}
   RST:        {formats: ['nii', 'dcm'], qc_type: fmri}
   SPRL:       {formats: ['nii'], qc_type: fmri}
   DTI60-1000: {formats: ['nii', 'dcm', 'nrrd'], qc_type: dti, qc_pha: qa_dti}
   FMAP:       {formats: ['nii', 'dcm'], qc_type: ignore}
+  DTI-ABCD:   { formats: ['nii', 'dcm'], qc_type: dti, Pattern: 'ABCD_dMRI$'}
 ```
+In this example all of the tags except DTI60-1000 will use the default phantom QC for their respective `qc_type`. The last tag (DTI-ABCD) provides an example of using one of the optional settings to set up a site wide default series description pattern that will match this tag. Any study with the same tag in their ExportInfo can override this by including their own 'Pattern' setting.
 
 ### Misc. Settings
-### Example Template:
-This template can be copied and modified when setting up a new site config file
+There are a few site wide settings that are not part of any configuration block and that are only needed for a few datman scripts. These are documented here, along with the name of the scripts that use these values. 
+
+* **FTPSERVER**
+  * Description: This should contain the fully qualified domain name of an sftp server that new scans will be pulled from. 
+  * Used by: 
+    * dm_sftp.py
+* **XNATSERVER**
+  * Description: Contains the full URL to the XNAT server this site will use to archive its data
+  * Used by: 
+    * datman/xnat.py - Reads this value to find a server to read from / write to
+    * dm_xnat_upload.py - Uploads new scans to this server
+    * dm_xnat_extract.py - Downloads new scans from this server
+    * dm_link_shared_ids.py - Adds shared ID / study alias info to this server
+* **XNATPORT**
+  * Description: Only used alongside XNATSERVER. Specifies which port to connect to on the server. 
+  * Used by: 
+    * Same scripts as XNATSERVER
+* **REDCAPAPI**
+  * Description: The full URL to the site's REDCap server where 'scan completed' forms are stored
+  * Used by:
+    * dm_link_shared_ids.py - Reads shared IDs / session aliases from this server
+* **LOGSERVER**
+  * Description: The IP of the machine that will run the logging server. 
+  * Used by:
+    * dm_log_server.py - This is the actual log server, needs to know this IP to start up
+    * The following scripts read this setting to get the destination for the log output **ONLY** when the remote option is used:
+      * dm_hcp_freesurfer.py
+      * dm_proc_freesurfer.py
+      * dm_qc_report.py
+      * nii_to_bids.py
+      * xnat_fetch_sessions.py
+* **SERVER_LOG_DIR**
+  * Description: The full path to the folder where all server logs will be stored. Should be accessible to the machine running the log server (i.e. a path local to that machine or a path NFS mounted to it). Only needed if LOGSERVER is set.
+  * Used by:
+    * dm_log_server.py
+
+#### Example Misc. Settings
+This template can be copied, modified and expanded when setting up a new site config file. Remember to save it as a '.yml' or '.yaml' file and to add the full path to it in the environment variable `DM_CONFIG`. Also choose one of your configured systems as `DM_SYSTEM`
 ```
-FTPSERVER: <your ftp server here>
-XNATSERVER: <your xnat server here>
-XNATPORT: <your port here>
-REDCAPAPI: <your redcap api url here>
-LOGSERVER: <IP of machine running dm_log_server.py here>
+FTPSERVER: some.sftpserver.ca
+XNATSERVER: xnat.somedomain.ca
+XNATPORT: 443
+REDCAPAPI: somedomain.ca/redcap/api/
+LOGSERVER: 1.1.1.1
+SERVER_LOG_DIR: /some/path/on/1.1.1.1/logs
+```
+### Example Site Template
+```
+# Misc settings can go here (or anywhere really)
+FTPSERVER: some.sftpserver.ca
+XNATSERVER: xnat.somedomain.ca
+XNATPORT: 443
+REDCAPAPI: somedomain.ca/redcap/api/
+LOGSERVER: 1.1.1.1
+SERVER_LOG_DIR: /some/path/on/1.1.1.1/logs
 
+# Projects defined here
+Projects:
+  ANDT: ANDT_settings.yml
+  ASDD: ASDD_settings.yml
+  COGBDO: COGBDO_settings.yml
+  COGBDY: COGBDY_settings.yml
+  DBDC: DBDC_settings.yml
 
+# Add in Systems (be sure to set one as your current DM_SYSTEM when running datman scripts)
+SystemSettings:
+  kimel:
+    DATMAN_PROJECTSDIR: '/archive/data/'
+    DATMAN_ASSETSDIR: '/archive/code/datman/assets/'
+    CONFIG_DIR: '/archive/code/config/'
+    QUEUE: 'sge'
 
+# Set up the structure of your installation
+Paths:
+  meta: metadata/
+  data: data/
+  dcm:  data/dcm/
+  nii:  data/nii/
+  mnc:  data/mnc/
+  nrrd: data/nrrd/
+  dicom: data/dicom/
+  resources: data/RESOURCES/
+  qc:   qc/
+  std:  metadata/standards/
+  log:  logs/
+  zips: data/zips/
+  dtiprep: pipelines/dtiprep/
+  fmri: pipelines/fmri/
+  hcp:  pipelines/hcp/
+  hcp_fs: pipelines/hcp_freesurfer/
+  freesurfer: pipelines/freesurfer/
+  unring: pipelines/unring/
+
+# Configure tags available at this site
+ExportSettings:
+  T1:         {formats: ['nii', 'dcm', 'mnc'], qc_type: anat}
+  T2:         {formats: ['nii', 'dcm'], qc_type: anat}
+  PD:         {formats: ['nii', 'dcm'], qc_type: anat}
+  PDT2:       {formats: ['nii', 'dcm'], qc_type: anat}
+  FLAIR:      {formats: ['nii', 'dcm'], qc_type: anat}
+  RST:        {formats: ['nii', 'dcm'], qc_type: fmri}
+  OBS:        {formats: ['nii', 'dcm'], qc_type: fmri}
 ```
