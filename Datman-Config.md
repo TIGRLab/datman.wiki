@@ -370,12 +370,12 @@ where SITEX should match the 'site' tag from the [Datman style ID](https://githu
 These settings should be nested within each defined site block. Note the capitalization on the keys, as always these are **case sensitive**.
 
 * **XNAT_Archive**: This should contain the name of the archive on XNAT where this site's data will be stored. That is, it should match XNAT's 'Project ID' field for the project this site will upload to / download from.
-* **ExportInfo**: This should hold one entry for each tag this site will use. Each tag is expected to have these keys:
+* **ExportInfo**: This should hold one entry for each tag this site will use. Each tag is expected to have at least these keys:
   * Pattern: A string or regex that will match the series description field in the DICOM headers for all scans intended to receive this tag. For example, a 'DTI60-1000' tag meant to be assigned to scans with a series description of 'somethingDTI-60something' might have a pattern set to 'DTI.60' or even just 'DTI' if that is unique enough not to match other series descriptions. If there are multiple different values the series descriptions might take for a single tag a list of strings / regexs can be used in place of a single one. 
   * Count: The number of matching series for each session at this site. e.g. if a session is expected to collect one T1 for set `Count: 1` for the T1 tag, if three DTI60-1000s are taken set `Count: 3` for that tag, etc.
 
 #### Unique Site SFTP Server
-Including these tags will let you configure a **different sftp server** just for a site:
+Including these tags in a site block will let you configure a different sftp server just for a site:
  * **FTPSERVER**: This overrides the default server that is usually set in the site wide config.
  * **FTPPORT**: An optional setting that allows a site to use a a non-standard port for the sftp server
  * **MRFTPPASS**: This should be set to the name of the file in the metadata folder that will hold this site's sftp account password. A full path can be provided if the file is stored outside of the metadata folder. 
@@ -383,7 +383,7 @@ Including these tags will let you configure a **different sftp server** just for
  * **MRFOLDER**: Overrides the default MRFOLDER for the study. See [the section on study metadata for more](#study-metadata-block)
 
 #### Fetching Site Data from an External XNAT Server
-Including these tags will allow you to use **xnat_fetch_remote.py** to pull in data from an external XNAT server for a site.
+Including these tags will allow you to use xnat_fetch_remote.py to pull in data from an external XNAT server for a site:
  * **XNAT_source**: The URL for the remote XNAT server to pull from
  * **XNAT_source_archive**: The Project ID on the XNAT server that holds this site's data
  * **XNAT_source_credentials**: The name of the text file in the metadata folder that will hold the username and password on separate lines (in that order).
