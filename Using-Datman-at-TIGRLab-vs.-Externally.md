@@ -1,4 +1,4 @@
-Some of datman is mean to be used by outsiders, and some of it is just for us (or for very determined outsiders). Here's where we keey track of which is which. Feel free to change these around!
+Some of datman is easy to use for outsiders and some of it is just for us (or for very determined outsiders). Here's where we keep track of which is which.
 
 ## Datman
 
