@@ -9,7 +9,7 @@ This file holds metadata for a study, configures the expected scans for each sca
     * [Example](#example-metadata)
   * [Sites Block](#sites-block)
     * [Required Settings](#expected-settings)
-    * Optional Settings
+    * [Optional Settings](#optional-site-settings)
       * [Site Specific SFTP server](#unique-site-sftp-server)
       * [Fetch Data from External XNAT Server](#fetching-site-data-from-an-external-xnat-server)
       * [Overriding the Study Tag](#overriding-the-study-tag)
@@ -70,7 +70,7 @@ These settings should be defined for each defined site.
   * Pattern: A string or [a python style regex](https://docs.python.org/2/library/re.html#regular-expression-syntax) that will match the series description field in the DICOM headers for all scans intended to receive this tag. For example, a 'DTI60-1000' tag meant to be assigned to scans with a series description of 'somethingDTI-60something' might have a pattern set to 'DTI.60' or even just 'DTI' if that is unique enough not to match other series descriptions. If there are multiple different values the series descriptions might take for a single tag a list of strings / regexes can be used in place of a single one. 
   * Count: The number of matching series expected for each session at this site. e.g. if a session is expected to collect one T1 for set `Count: 1` for the T1 tag, if three DTI60-1000s are taken set `Count: 3` for that tag, etc.
 
-### Optional Settings
+### Optional Site Settings
 #### Unique Site SFTP Server
 Including these tags in a site block will let you configure a different sftp server just for a site:
  * **FTPSERVER**: This overrides the default server that is usually set in the [site wide config](https://github.com/TIGRLab/datman/wiki/Site-Config#misc-settings).
