@@ -13,9 +13,23 @@ Datman finds the configuration files by looking for the shell variables `DM_CONF
 Redefining the same setting in a 'more specific' context will, for most settings in the config files, override any default settings defined elsewhere. 
 
 From most specific settings to least it goes:
-```
-Inside a 'Site' block in the study config file > Top level of the same study config file > Inside the site wide config file
-```
+
+
+***
+
+Inside a 'Site' block in the study config file  
+
+:arrow_down:
+
+Top level of the same study config file  
+
+:arrow_down:
+
+Inside the site wide config file
+
+***
+
+
 Or to put it another way: you can override defaults for almost any setting just for one specific site, or for a whole study. 
 
 There are some special cases, though, which are mentioned in the [[Site Config]] and [[Study Config]] pages in sections where the defaults of these special cases are typically defined.
