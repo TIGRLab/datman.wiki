@@ -4,11 +4,11 @@ This file holds metadata for a study, configures the expected scans for each sca
 
 ## Table of Contents
   * [Study Metadata Block](#study-metadata-block)
-    * [Required Settings](#expected-settings)
+    * [Required Settings](#required-settings)
     * [Optional Settings](#optional-settings)
     * [Example](#example-metadata)
   * [Sites Block](#sites-block)
-    * [Required Settings](#required-settings)
+    * [Required Settings](#expected-settings)
     * Optional Settings
       * [Site Specific SFTP server](#unique-site-sftp-server)
       * [Fetch Data from External XNAT Server](#fetching-site-data-from-an-external-xnat-server)
@@ -62,7 +62,7 @@ Sites:
 ```
 where SITEX should match the 'site' tag from the [Datman style ID](https://github.com/TIGRLab/documentation/wiki/Data-Naming). 
 
-### Required Settings
+### Expected Settings
 These settings should be defined for each defined site.
 
 * **XNAT_Archive**: This should contain the name of the archive on XNAT where this scan site's data will be stored. That is, it should match XNAT's 'Project ID' field for the project this site will upload to / download from.
