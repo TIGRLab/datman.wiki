@@ -17,7 +17,7 @@ This file holds metadata for a study, configures the expected scans for each sca
     * [Example](#example-sites-block)
   * [Pipeline Config](#pipeline-config)
     * [FreeSurfer](#freesurfer)
-    * [fMRI](#fmri)
+    * [fMRI](#fmri-pipeline)
     * [Unring](#unring)
   * [Overriding Paths for a Study](#overriding-paths-for-a-study)
   * [Example Study Template](#example-study-template)
