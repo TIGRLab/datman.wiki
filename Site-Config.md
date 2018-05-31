@@ -6,15 +6,15 @@ This configuration file helps locate the study config files, configures servers 
   * [Projects](#projects-block)
     * [Example](#example-projects)
   * [SystemSettings](#systemsettings-block)
-    * [Required Settings](#needed-keys)
+    * [Required Settings](#required-keys)
     * [Optional Settings](#optional-keys)
     * [Example](#example-systemsettings)
   * [Paths](#paths-block)
-    * [Required Paths](#expected-paths)
+    * [Required Paths](#required-paths)
     * [Optional Paths](#optional-paths)
     * [Example](#example-paths)
   * [ExportSettings](#exportsettings-block)
-    * [Required Settings](#expected-tag-settings)
+    * [Required Settings](#required-tag-settings)
     * [Optional Settings](#optional-settings)
     * [Example](#example-exportsettings)
   * [Misc. Settings](#misc-settings)
@@ -47,7 +47,7 @@ At least one system must be configured within this block. This block can allow m
 
 When running scripts the system configuration to use must be specified by providing the name in the environment variable `DM_SYSTEM` (i.e. for many shells this should work: `export DM_SYSTEM=my_system_name_here`)
 
-### Needed Keys
+### Required Keys
 * `DATMAN_PROJECTSDIR`: Must be the full path to the folder where a set of datman managed projects will be kept. For example, on our local system this is `/archive/data/`
 * `DATMAN_ASSETSDIR`: The full path to datman's assets folder on your system. For example, on our local system this is `/archive/code/datman/assets/`
 * `CONFIG_DIR`: The full path to the folder of study config files to use for this system. For example, on our system this is `/archive/code/config/`
@@ -83,7 +83,7 @@ SystemSettings:
 ## Paths Block
 This block determines the structure of each Datman managed study. Each time a new pipeline folder or other resource is added to your projects a new entry needs to be added to the list. The keys determine how the path will be referenced within the code and the values are a relative path that gets appended to the study folder (which is itself the path from `DATMAN_PROJECTSDIR` with the `PROJECTDIR` from the [[Study Config]] appended).
 
-### Expected Paths
+### Required Paths
 Below is a list of paths that must be configured for Datman to function correctly. Most of the core scripts read from or write to the directories configured here.
 
 * **meta**: Points to the folder meant to hold metadata like scans.csv, blacklist.csv, checklist.csv, etc.
@@ -181,7 +181,7 @@ This block defines the expected tags. Each tag has its own dictionary of config 
 
 **NOTE:** Any of the settings in this block can be overridden by the ExportInfo settings in the [[Study Config]] file
 
-### Expected tag settings
+### Required tag settings
 The following settings must be used to define site wide defaults for each tag
 
 * **formats**
