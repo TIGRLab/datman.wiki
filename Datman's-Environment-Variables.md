@@ -1,4 +1,4 @@
-Some environment variables need to be added to your shell to run certain Datman scripts. You can add these to your shell with `export VARNAME=VARVALUE` for each one. For convenience you could also define a bash script full of export commands and source the script instead or set up an [environment module](https://en.wikipedia.org/wiki/Environment_Modules_(software)).
+Some environment variables need to be added to your shell to run certain Datman scripts. You can add these to your shell with `export VARNAME=VARVALUE` for each one. For convenience you could also define a bash script full of these export commands and source the script instead or set up an [environment module](https://en.wikipedia.org/wiki/Environment_Modules_(software)).
 
 ## Required Variables
 **DM_CONFIG**: Should be the full path to the [site-wide datman config file](https://github.com/TIGRLab/datman/wiki/Site-Config).  
