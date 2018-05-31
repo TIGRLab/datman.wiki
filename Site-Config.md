@@ -4,9 +4,19 @@ This configuration file helps locate the study config files, configures servers 
 
 ## Table of Contents
   * [Projects](#projects-block)
+    * [Example](#example-projects)
   * [SystemSettings](#systemsettings-block)
+    * [Required Settings](#needed-keys)
+    * [Optional Settings](#optional-keys)
+    * [Example](#example-systemsettings)
   * [Paths](#paths-block)
+    * [Required Paths](#expected-paths)
+    * [Optional Paths](#optional-paths)
+    * [Example](#example-paths)
   * [ExportSettings](#exportsettings-block)
+    * [Required Settings](#expected-tag-settings)
+    * [Optional Settings](#optional-settings)
+    * [Example](#example-exportsettings)
   * [Misc. Settings](#misc-settings)
   * [Example Template](#example-template)
 
