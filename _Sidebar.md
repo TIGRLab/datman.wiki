@@ -1,9 +1,9 @@
 # Contents
 * [[Home]]
-* Setup
-  * [[Site Config File]]
-  * [[Study Config File]]
-  * [[Environment Variables]]
+* [[Datman's Configuration Files]]
+  * [[Site Config]]
+  * [[Study Config]]
+* [[Datman's Environment Variables]]
 * Pipelines
   * [[ASL pipeline]]
   * [[fMRI pipeline]]
