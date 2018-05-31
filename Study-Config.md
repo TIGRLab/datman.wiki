@@ -4,24 +4,40 @@ Settings in the study config file can override settings from the site wide file.
 
 ## Table of Contents
   * [Study Metadata Block](#study-metadata-block)
+    * [Required Settings](#expected-settings)
+    * [Optional Settings](#optional-settings)
+    * [Example](#example-metadata)
   * [Sites Block](#sites-block)
+    * [Required Settings](#expected-site-settings)
+    * [Optional Settings](#optional-site-settings)
+      * [Site Specific SFTP server](#unique-sftp-server)
+      * [Fetch Data from External XNAT Server](#fetching-site-data-from-an-external-xnat-server)
+      * [Overriding the Study Tag](#overriding-the-study-tag)
+      * [Configuring Additional REDCap servers](#configuring-additional-redcap-servers)
+    * [Example](#example-site-block)
   * [Pipeline Config](#pipeline-config)
+    * [Required Settings](#pipeline-required-settings)
+    * [Optional Settings](#extra-pipeline-settings)
+    * [Example](#example-pipeline-block)
   * [Example Study Template](#example-study-template)
 
 ## Study Metadata Block
 This block holds descriptive information about the study, and some configuration needed to retrieve new scans from an sftp server.
 
-### Expected Settings
+### Required Settings
 * **MRUSER**: The user name used to access this study's data on the sftp server configured. Only needs to be set if `FTPSERVER` is set in the site config or the study's config file.
 * **MRFOLDER**: The folder on the sftp server in which the data will be found. If more than one folder exists a regex can be used to match them all. e.g. `ASDD*MR` to match all folders beginning with 'ASDD' and ending in 'MR'. Or a list can be used, e.g. '['FOLDER1', 'FOLDER2']'. You can also use include a regex in the list of folder names. This only needs to be set if `FTPSERVER` is set in the site config or the study's config file.
 * **PROJECTDIR**: The name of the folder that will hold all of the study's contents
-* **STUDY_TAG**: The tag used in the [Datman ID](https://github.com/TIGRLab/documentation/wiki/Data-Naming) for all of this study's data. This tag can be overridden by `SITE_TAGS` in the site config block if different sites will use slightly different study tags (not advisable). [See here for more info](#sites-block)
+* **STUDY_TAG**: The tag used in the [Datman ID](https://github.com/TIGRLab/documentation/wiki/Data-Naming) for all of this study's data. This tag can be overridden by `SITE_TAGS` in the site config block if different sites will use slightly different study tags (not advisable because it makes the data harder to work with for humans). [See here for more info](#sites-block)
+
+### Optional Settings
+These settings are useful documentation for humans but are not read by any Datman scripts and therefore are not strictly required to be defined. 
 * **FullName**: The full name of the study.
 * **Description**: A freeform description of the study and the data it contains. 
 * **PrimaryContact**: The name of the contact for the study. 
 
-### Example Block
-This is an excerpt from our 'STOPPD' study. Not that in this case MRFOLDER is making use of a list of regexs instead of a single folder name.
+### Example Metadata
+This is an excerpt from our 'STOPPD' study. Not that in this case MRFOLDER is making use of a list of regexes instead of a single folder name.
 ```
 MRUSER : [STOP, SRSD]                             
 MRFOLDER : ["STOP*MR", "SRSD*MR"]                
@@ -70,5 +86,10 @@ Including these tags will allow you to use xnat_fetch_remote.py to pull in data 
 ### Overriding the Study Tag
 Due to historical reasons to override the study tag for a site you have to use a unique tag instead of just re-declaring the same key with a different value. This can be done with the `SITE_TAGS` setting and must be set to a list even if there is only one alternate tag that a site uses (again because of ancient design decisions, sorry).
 
+### Configuring Additional Redcap Servers
+### Example Site Block
 ## Pipeline Config
+### Required Pipeline Settings
+### Extra Pipeline Settings
+### Example Pipeline Block
 ## Example Study Template
