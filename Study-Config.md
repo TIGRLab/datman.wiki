@@ -8,13 +8,13 @@ This file holds metadata for a study, configures the expected scans for each sca
     * [Optional Settings](#optional-settings)
     * [Example](#example-metadata)
   * [Sites Block](#sites-block)
-    * [Required Settings](#expected-site-settings)
-    * [Optional Settings](#optional-site-settings)
-      * [Site Specific SFTP server](#unique-sftp-server)
+    * [Required Settings](#required-settings)
+    * Optional Settings
+      * [Site Specific SFTP server](#unique-site-sftp-server)
       * [Fetch Data from External XNAT Server](#fetching-site-data-from-an-external-xnat-server)
       * [Overriding the Study Tag](#overriding-the-study-tag)
       * [Configuring Additional REDCap servers](#configuring-additional-redcap-servers)
-    * [Example](#example-site-block)
+    * [Example](#example-sites-block)
   * [Pipeline Config](#pipeline-config)
     * [FreeSurfer](#freesurfer)
     * [fMRI](#fmri)
@@ -62,7 +62,7 @@ Sites:
 ```
 where SITEX should match the 'site' tag from the [Datman style ID](https://github.com/TIGRLab/documentation/wiki/Data-Naming). 
 
-### Expected Settings
+### Required Settings
 These settings should be defined for each defined site.
 
 * **XNAT_Archive**: This should contain the name of the archive on XNAT where this scan site's data will be stored. That is, it should match XNAT's 'Project ID' field for the project this site will upload to / download from.
@@ -70,7 +70,8 @@ These settings should be defined for each defined site.
   * Pattern: A string or [a python style regex](https://docs.python.org/2/library/re.html#regular-expression-syntax) that will match the series description field in the DICOM headers for all scans intended to receive this tag. For example, a 'DTI60-1000' tag meant to be assigned to scans with a series description of 'somethingDTI-60something' might have a pattern set to 'DTI.60' or even just 'DTI' if that is unique enough not to match other series descriptions. If there are multiple different values the series descriptions might take for a single tag a list of strings / regexes can be used in place of a single one. 
   * Count: The number of matching series expected for each session at this site. e.g. if a session is expected to collect one T1 for set `Count: 1` for the T1 tag, if three DTI60-1000s are taken set `Count: 3` for that tag, etc.
 
-### Unique Site SFTP Server
+### Optional Settings
+#### Unique Site SFTP Server
 Including these tags in a site block will let you configure a different sftp server just for a site:
  * **FTPSERVER**: This overrides the default server that is usually set in the [site wide config](https://github.com/TIGRLab/datman/wiki/Site-Config#misc-settings).
  * **FTPPORT**: An optional setting that allows a site to use a a non-standard port for the sftp server
@@ -78,16 +79,16 @@ Including these tags in a site block will let you configure a different sftp ser
  * **MRUSER**: Overrides the default MRUSER for the study. See [the section on study metadata for more](#study-metadata-block)
  * **MRFOLDER**: Overrides the default MRFOLDER for the study. See [the section on study metadata for more](#study-metadata-block)
 
-### Fetching Site Data from an External XNAT Server
+#### Fetching Site Data from an External XNAT Server
 Including these tags will allow you to use xnat_fetch_remote.py to pull in data from an external XNAT server for a site:
  * **XNAT_source**: The URL for the remote XNAT server to pull from
  * **XNAT_source_archive**: The Project ID on the XNAT server that holds this site's data
  * **XNAT_source_credentials**: The name of the text file in the metadata folder that will hold the username and password on separate lines (in that order).
 
-### Overriding the Study Tag
+#### Overriding the Study Tag
 Due to historical reasons, to override the study tag for a site you have to use a unique tag instead of just re-declaring the same key with a different value. This can be done by including the `SITE_TAGS` setting in a site block and must be set to a list even if there is only one alternate tag that a site uses (again because of ancient design decisions, sorry). Note that this doesn't completely override the study tag. Data from a site that defines `SITE_TAGS` may have study tags matching those tags OR the study's tag defined in `STUDY_TAG`.
 
-### Configuring Additional Redcap Servers
+#### Configuring Additional Redcap Servers
 If a site uses a different redcap server to host its 'Scan Completed' surveys (or any other surveys that you may need to pull in) you can add the ['REDCAPAPI' setting](https://github.com/TIGRLab/datman/wiki/Site-Config#misc-settings) to a site block to declare a new server just for that site.
 
 ### Example Sites Block
