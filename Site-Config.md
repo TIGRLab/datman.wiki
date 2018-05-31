@@ -1,21 +1,21 @@
 This configuration file helps locate the study config files, configures servers that Datman may need to communicate with, configures the structure of datman managed study folders, and details expected scan tags and how to handle them.
 
-This file must have the following mandatory 'blocks' of settings defined:
+**NOTE:** All keys are case sensitive. If Datman is complaining about KeyErrors for any of these settings check that your spelling and case are correct.
+
+## Table of Contents
   * [Projects](#projects-block)
   * [SystemSettings](#systemsettings-block)
   * [Paths](#paths-block)
   * [ExportSettings](#exportsettings-block)
+  * [Misc. Settings](#misc-settings)
+  * [Example Template](#example-template)
 
-As well as some optional fields (described in [Misc. Settings](#misc-settings))
-
-**NOTE:** All keys are case sensitive. If Datman is complaining about KeyErrors for any of these settings check that your spelling and case are correct.
-
-### Projects Block
+## Projects Block
 The projects block contains a list of short-hand codes for each study that act as keys with the name of the file holding that study's configuration as the value. These study codes are usually, but not necessarily, the same as the study code that begins the [Datman ID for sessions in that study](https://github.com/TIGRLab/documentation/wiki/Data-Naming) and the code must be unique for each study even if the study field of the Datman ID is not. 
 
 New studies must be added to this list in order for Datman to manage them. While you can change the name of the file here you **can't** set the location of the study config file. All config files for a 'system' are expected to be found in one single directory pointed to by the `CONFIG_DIR` setting in [SystemSettings](#SystemSettings)
 
-#### Example Block
+### Example Projects
 Note the capital "P" on projects, which is case sensitive. Study codes do not need to be all caps, but however you type them in the Projects block is how you must type them at the command line since the 'Projects' block is how Datman locates a study and all of its data.
 ```
 Projects:
@@ -32,20 +32,20 @@ Projects:
   COGBDO: COGBDO_settings.yml
 ```
 
-### SystemSettings Block
+## SystemSettings Block
 At least one system must be configured within this block. This block can allow multiple users to have their own separately managed Datman projects for one installation or allow multiple systems with different folder structures to work with the same NFS mounted one.
 
 When running scripts the system configuration to use must be specified by providing the name in the environment variable `DM_SYSTEM` (i.e. for many shells this should work: `export DM_SYSTEM=my_system_name_here`)
 
-#### Needed Keys
+### Needed Keys
 * `DATMAN_PROJECTSDIR`: Must be the full path to the folder where a set of datman managed projects will be kept. For example, on our local system this is `/archive/data/`
 * `DATMAN_ASSETSDIR`: The full path to datman's assets folder on your system. For example, on our local system this is `/archive/code/datman/assets/`
 * `CONFIG_DIR`: The full path to the folder of study config files to use for this system. For example, on our system this is `/archive/code/config/`
 
-#### Optional Keys
+### Optional Keys
 * `QUEUE`: This defines the queue type that jobs will be submitted to if a queue is available. Currently this can be either 'sge' or 'pbs'. 
 
-#### Example Block
+### Example SystemSettings
 Note the capitalization on 'SystemSettings', and that the needed/optional keys are all caps. The system name can be whatever case you prefer, however, you must match the spelling and capitalization exactly when you set `DM_SYSTEM` in your shell
 ```
 SystemSettings:
@@ -70,10 +70,10 @@ SystemSettings:
     QUEUE: 'pbs'
 ```
 
-### Paths Block
+## Paths Block
 This block determines the structure of each Datman managed study. Each time a new pipeline folder or other resource is added to your projects a new entry needs to be added to the list. The keys determine how the path will be referenced within the code and the values are a relative path that gets appended to the study folder (which is itself the path from `DATMAN_PROJECTSDIR` with the `PROJECTDIR` from the [[Study Config]] appended).
 
-#### Expected Paths
+### Expected Paths
 Below is a list of paths that must be configured for Datman to function correctly. Most of the core scripts read from or write to the directories configured here.
 
 * **meta**: Points to the folder meant to hold metadata like scans.csv, blacklist.csv, checklist.csv, etc.
@@ -86,7 +86,7 @@ Below is a list of paths that must be configured for Datman to function correctl
 * **qc**: Holds all the QC pipeline outputs
 * **logs**: The folder that will store log output from various scripts and nightly pipelines
 
-#### Optional Paths
+### Optional Paths
 These paths must be configured if the scripts listed are in use, but may be omitted otherwise
 
 * **std**
@@ -125,7 +125,7 @@ These paths must be configured if the scripts listed are in use, but may be omit
   * Used by:
     * dm_proc_unring.py - Generates the contents
 
-#### Example Block
+### Example Paths
 This example is a subset of all keys available. 
 ```
 Paths:
@@ -166,12 +166,12 @@ Assuming a configuration where the `DATMAN_PROJECTSDIR` is `/archive/data` (as i
                        │
                        └─── freesurfer
 ```
-### ExportSettings Block
+## ExportSettings Block
 This block defines the expected tags. Each tag has its own dictionary of config values that defines which formats to convert to, which QC function to use for human data, and which QC function to use for phantoms with that tag. 
 
 **NOTE:** Any of the settings in this block can be overridden by the ExportInfo settings in the [[Study Config]] file
 
-#### Expected tag settings
+### Expected tag settings
 The following settings must be used to define site wide defaults for each tag
 
 * **formats**
@@ -184,10 +184,10 @@ The following settings must be used to define site wide defaults for each tag
   * Description: This setting defines the QC function to use in dm_qc_report.py to process phantom data with a matching tag
   * Accepted values: 'qa_dti', or 'default'. You can also omit 'qc_pha' entirely and the default will be chosen.
 
-#### Optional tag settings
+### Optional tag settings
 Site wide default values can optionally be set for any of the keys usually set in ExportInfo. To see available keys and advice for setting them see the [ExportInfo section in 'Sites Block'.](#sites-block)
 
-#### Example Block
+### Example ExportSettings
 The following is a small excerpt from our own ExportSettings
 ```
 ExportSettings:
@@ -201,7 +201,7 @@ ExportSettings:
 ```
 In this example all of the tags except DTI60-1000 will use the default phantom QC for their respective `qc_type`. The last tag (DTI-ABCD) provides an example of using one of the optional settings to set up a site wide default series description pattern that will match this tag. Any study with the same tag in their ExportInfo can override this by including their own 'Pattern' setting.
 
-### Misc. Settings
+## Misc. Settings
 There are a few site wide settings that are not part of any configuration block and that are only needed for a few datman scripts. These are documented here, along with the name of the scripts that use these values. 
 
 * **FTPSERVER**
@@ -238,7 +238,7 @@ There are a few site wide settings that are not part of any configuration block 
   * Used by:
     * dm_log_server.py
 
-### Example Site Template
+## Example Template
 This template can be copied, modified and expanded when setting up a new site config file. Remember to save it as a '.yml' or '.yaml' file and to add the full path to it in the environment variable `DM_CONFIG`. Also choose one of your configured systems as `DM_SYSTEM`
 
 ```
