@@ -48,6 +48,18 @@ FullName:
 Description: Effects of Maintenance Treatment with Olanzapine vs. Placebo on Brain Structure
 PrimaryContact: Aristotle Voineskos
 ```
+
+### REDCap Settings
+The dashboard pulls in MR Scan Comments from a 'Scan Completed' instrument in REDCap using REDCap's Data Entry Trigger. For external REDCap instances, the firewall prevents this from happening. As an alternative, datman has a `dm_redcap_scan_completed.py` script. To use this, the following REDCap fields need to be included in the study's config file: 
+```
+REDCAP_URL: 'https://redcap.example.com/redcap/api/'  # REDCap API url
+REDCAP_TOKEN: 'redcap-token'  # file within the study metadata folder that contains the API token
+REDCAP_PROJECTID: '1'  # Study ID within REDCap
+REDCAP_INSTRUMENT: 'scan_completed'  # REDCap instrument name
+REDCAP_DATE: 'mr_date'  # Relevant date field within instrument
+REDCAP_COMMENTS: 'mr_comments'  # Relevant comment field within instrument
+```
+
 ## Sites Block
 Each scan site for a study needs its own 'site block' of configuration. This section takes the form
 ```
