@@ -7,6 +7,7 @@ This file holds metadata for a study, configures the expected scans for each sca
     * [Required Settings](#required-settings)
     * [Optional Settings](#optional-settings)
     * [Example](#example-metadata)
+    * [REDCap Settings](#redcap-settings)
   * [Sites Block](#sites-block)
     * [Required Settings](#expected-settings)
     * [Optional Settings](#optional-site-settings)
