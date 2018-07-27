@@ -56,8 +56,11 @@ The dashboard pulls in MR Scan Comments from a 'Scan Completed' instrument in RE
 REDCAP_URL: 'https://redcap.example.com/redcap/api/'  # REDCap API url
 REDCAP_TOKEN: 'redcap-token'  # file within the study metadata folder that contains the API token
 REDCAP_PROJECTID: '1'  # Study ID within REDCap
+REDCAP_EVENTID: {'control_arm_1': '0001', 'case_arm_1': '0002'}  # dictionary of REDCap EventID mapping
 REDCAP_INSTRUMENT: 'scan_completed'  # REDCap instrument name
+REDCAP_SUBJ: 'mr_id'  # valid DATMAN MR session label
 REDCAP_DATE: 'mr_date'  # Relevant date field within instrument
+REDCAP_STATUS: 'mr_status'  # Indicator of whether MR Session was completed or not
 REDCAP_COMMENTS: 'mr_comments'  # Relevant comment field within instrument
 ```
 
