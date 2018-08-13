@@ -51,6 +51,12 @@ PrimaryContact: Aristotle Voineskos
 ```
 
 ### REDCap Settings
+For any study or site that expects a 'Scan Completed' redcap survey this should be added to the study config file:
+```
+USES_REDCAP: True
+```
+If every site in a study collects these surveys (even if some surveys come from remote servers, see below) add it outside of the 'Sites' block so it turns on the setting for all sites in one line. If only one or a few sites collect the survey you can add this line inside of that site's config block alongside the ExportInfo and XNAT_Archive settings. This setting is read by dashboard/add_study_info.py to update the dashboard's database and turn on warning messages when surveys are missing.
+
 The dashboard pulls in MR Scan Comments from a 'Scan Completed' instrument in REDCap using REDCap's Data Entry Trigger. For external REDCap instances, the firewall prevents this from happening. As an alternative, datman has a `dm_redcap_scan_completed.py` script. To use this, the following REDCap fields need to be included in the study's config file: 
 ```
 REDCAP_URL: 'https://redcap.example.com/redcap/api/'  # REDCap API url
